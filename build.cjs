@@ -49,4 +49,8 @@ for (const mod of modules) {
       : require("./" + dir + "/package.json").license) +
     "\n";
 }
-fs.writeFileSync("THIRD_PARTY.txt", licenses);
+const normalized = licenses.replace(/\r\n/g, "\n");
+const current = fs.existsSync("THIRD_PARTY.txt")
+  ? fs.readFileSync("THIRD_PARTY.txt", "utf8").replace(/\r\n/g, "\n")
+  : "";
+if (normalized !== current) fs.writeFileSync("THIRD_PARTY.txt", normalized);

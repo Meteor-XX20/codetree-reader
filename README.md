@@ -1,6 +1,15 @@
 # CodeTree · 代码阅读树
 
-在 VS Code 中按建议顺序阅读 C/C++ 项目。安装 CodeTree.vsix 后，打开项目文件夹，单击活动栏中的树形图标，再点 **打开代码阅读图**。也可以按 Ctrl+Shift+P，搜索 CodeTree。
+在 VS Code 中按建议顺序阅读 C/C++ 项目。支持四种可切换视图（有向图、文件树、函数树/函数图、✦ 星空图），自动在文件名旁以括号简要提示文件用途，并记录阅读进度与笔记。
+
+## 安装与校验（认准官方标识）
+
+- **唯一标识**：`meteor-xx20.codetree-reader`（Publisher：`meteor-xx20`）。请认准此 Publisher ID，避免误装同名仿冒扩展。
+- **方式 1 · VS Code 插件市场（推荐）**：在 VS Code 扩展面板搜索 `meteor-xx20.codetree-reader` 安装（商店页面：https://marketplace.visualstudio.com/items?itemName=meteor-xx20.codetree-reader ）。
+- **方式 2 · GitHub Releases**：从 https://github.com/Meteor-XX20/codetree-reader/releases 下载由 GitHub Actions 自动构建的 `CodeTree.vsix` 及 `SHA256SUMS.txt`，校验 SHA-256 后安装。
+- **方式 3 · 从源码自行构建**：克隆本仓库，按文末“本地开发”步骤自行打包安装。
+
+安装完成后打开 C/C++ 项目文件夹，单击活动栏中的树形图标，再点 **打开代码阅读图**。也可以按 `Ctrl+Shift+P`，搜索 `CodeTree`。
 
 ## 第一次使用
 
@@ -51,7 +60,7 @@
 
 - **100% 本地运行，零数据上传**：所有语法解析、依赖建图、布局计算与笔记保存均在本机完成，**不包含任何遥测（Telemetry）、埋点、AI 调用或联网请求**。
 - **不执行目标代码**：仅通过 VS Code 官方 `workspace.fs` 接口读取已保存的源码文本，不调用 `child_process` / Shell 命令，不编译、不运行目标程序。
-- **严格的 Webview 安全策略**：图表视图启用 `Content-Security-Policy`（`default-src 'none'`、随机 `nonce` 脚本校验），禁用任意外部资源加载；仅允许跳转至当前工作区内已扫描的源码文件。
+- **严格的 Webview 安全策略**：图表视图启用 `Content-Security-Policy`（`default-src 'none'`、随机 `nonce` 脚本校验），禁用任意外部资源加载；仅向 Webview 传递结构化的符号与连线元数据（不传入全量源码文本），且仅允许跳转至当前工作区内已扫描的源码文件。
 - **数据存储位置**：阅读状态（未读/阅读中/已读/有疑问/重点/已更新）、单行笔记与自定义文件说明均仅保存在当前工作区的 VS Code 本地存储（`workspaceState`）中。
 
 ## 开源协议与第三方许可
