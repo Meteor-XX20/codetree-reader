@@ -32,6 +32,9 @@ jobs:
       - name: Build and run unit tests
         run: npm test
 
+      - name: Verify built dist security assertions
+        run: npm run audit:dist
+
       - name: Package VSIX
         run: npx vsce package --no-dependencies -o CodeTree.vsix
 

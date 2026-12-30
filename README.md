@@ -1,6 +1,10 @@
-# CodeTree · 代码阅读树
+# CodeTree Reader · 代码阅读树
+
+> **Zero-config local C/C++ call-graph & code-reading extension for VS Code** (independent project, not affiliated with other `CodeTree` extensions). Click any node or star to jump straight to source code, track reading progress, and take notes — 100% local, zero telemetry.
 
 在 VS Code 中按建议顺序阅读 C/C++ 项目。支持四种可切换视图（有向图、文件树、函数树/函数图、✦ 星空图），自动在文件名旁以括号简要提示文件用途，并记录阅读进度与笔记。
+
+> 安全策略与漏洞报告见 [SECURITY.md](SECURITY.md)，版本变更见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 安装与校验（认准官方标识）
 
