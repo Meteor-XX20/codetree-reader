@@ -96,6 +96,14 @@
 - 作者及贡献者不对因依赖本工具输出结果、阅读顺序或导出图表而产生的任何直接或间接损失承担责任。
 - 本项目为独立开源工具，与 Microsoft、Visual Studio Code 官方及其他同名项目无从属或背书关系。
 
+## 反馈与联系
+
+使用中遇到问题、Bug 或有功能建议，欢迎通过以下方式联系：
+
+- **邮箱**：`1169793683@qq.com`（来信标题建议注明 `[CodeTree]`）
+- **GitHub Issues**：https://github.com/Meteor-XX20/codetree-reader/issues
+- **安全漏洞私密报告**：见 [SECURITY.md](SECURITY.md)
+
 ## 本地开发
 
 使用 Node.js（推荐 `>= 20`）和 npm，在本目录运行以下命令（Windows PowerShell 使用 `npm.cmd`，macOS / Linux 使用 `npm`）：
