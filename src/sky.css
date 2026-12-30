@@ -1,0 +1,23 @@
+.night .react-flow {background:transparent}
+.night .react-flow__node-card {pointer-events:none!important}
+.stellar {width:228px;height:104px;position:relative;display:grid;place-items:center;cursor:pointer;pointer-events:none;color:var(--hue)}
+.stellar .react-flow__handle{top:50%;bottom:auto;left:50%;width:0;height:0;min-width:0;min-height:0;transform:none;opacity:0}
+.orb{display:grid;position:relative;place-items:center;width:46px;height:46px;pointer-events:all}
+.orb>* {position:absolute;pointer-events:none}
+.nucleus {width:var(--size);height:var(--size);background:radial-gradient(circle,#fff 12%,#ffffffea 25%,var(--hue) 65%,transparent 73%);border-radius:50%;box-shadow:0 0 8px 2px currentColor,0 0 27px 4px currentColor}
+.flare{width:calc(var(--size)*3);height:calc(var(--size)*3);background:radial-gradient(ellipse 52% 4%,#fff,transparent), radial-gradient(ellipse 4% 52%,#fff,transparent);opacity:.8}
+.ring {width:42px;height:42px;border:1px solid currentColor;opacity:0;border-radius:100%}
+.primary .ring{opacity:.35}
+.stellar.picked .ring,.stellar:hover .ring{opacity:1;outline:1px dashed color-mix(in srgb,currentColor 44%,transparent);outline-offset:5px}
+.twinkle .picked .flare,.twinkle .primary .flare{animation:glimmer 3.8s ease-in-out infinite alternate}
+@keyframes glimmer {from{opacity:.55;transform:scale(.8)}to{opacity:1;transform:scale(1.28)}}
+.spark{animation:streak 2.7s linear infinite;filter:drop-shadow(0 0 3px #86f2ff)}
+@keyframes streak{to{stroke-dashoffset:-100}}
+.star-label {position:absolute;top:80px;left:50%;transform:translateX(-50%);pointer-events:all;width:max-content;max-width:228px;max-height:40px;white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:18px;display:block;overflow:hidden;color:#ecf4ff;background:#080f23a6;border-radius:6px;padding:2px 7px;font-size:14px;text-shadow:0 1px 4px #060918}
+.star-label b{color:var(--hue);font:600 12px var(--vscode-editor-font-family);margin-right:6px}
+.picked .star-label,.stellar:hover .star-label{color:var(--hue);background:#09192ef0}
+.legend{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:16px;font-size:11px;color:#ffcc6e;background:#07122ccb;border:1px solid #a9ceff2e;border-radius:24px;padding:6px 14px;white-space:nowrap;pointer-events:none}
+.legend span:nth-child(2){color:#6bddff}
+.legend span:last-child{color:#cc9cff}
+.night .react-flow__edge:hover path.react-flow__edge-path{filter:drop-shadow(0 0 4px #78eaff)}
+

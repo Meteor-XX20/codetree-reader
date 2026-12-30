@@ -1,0 +1,145 @@
+{
+  "name": "codetree-reader",
+  "displayName": "CodeTree · 代码阅读树",
+  "description": "单击节点直达 C/C++ 源码，按文件和函数探索调用关系、阅读进度与笔记。",
+  "version": "2.0.0",
+  "publisher": "meteor-xx20",
+  "license": "Apache-2.0",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Meteor-XX20/codetree-reader.git"
+  },
+  "homepage": "https://github.com/Meteor-XX20/codetree-reader#readme",
+  "bugs": {
+    "url": "https://github.com/Meteor-XX20/codetree-reader/issues"
+  },
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "main": "./dist/main.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "codetree.open",
+        "title": "打开代码阅读图",
+        "category": "CodeTree",
+        "icon": "$(type-hierarchy)"
+      },
+      {
+        "command": "codetree.refresh",
+        "title": "重新分析项目",
+        "category": "CodeTree",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "codetree.next",
+        "title": "下一个文件",
+        "category": "CodeTree"
+      },
+      {
+        "command": "codetree.prev",
+        "title": "上一个文件",
+        "category": "CodeTree"
+      },
+      {
+        "command": "codetree.focus",
+        "title": "在图中定位当前代码",
+        "category": "CodeTree"
+      },
+      {
+        "command": "codetree.note",
+        "title": "编辑阅读笔记",
+        "category": "CodeTree"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codetree",
+          "title": "CodeTree",
+          "icon": "icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "codetree": [
+        {
+          "id": "codetree.files",
+          "name": "代码阅读树"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "codetree.open",
+          "when": "view == codetree.files",
+          "group": "navigation@0"
+        },
+        {
+          "command": "codetree.refresh",
+          "when": "view == codetree.files",
+          "group": "navigation@1"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "codetree.focus",
+          "when": "editorLangId == cpp || editorLangId == c",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "CodeTree",
+      "properties": {
+        "codetree.exclude": {
+          "type": "string",
+          "default": "**/{.git,.vscode,node_modules,build*,cmake-build-*,out,dist,Debug,Release,third_party,vendor,external,autogen,*_autogen,.cache}/**",
+          "description": "不分析的文件或目录 glob"
+        },
+        "codetree.maxFiles": {
+          "type": "integer",
+          "minimum": 10,
+          "default": 3000,
+          "description": "每个工作区文件夹最多分析的文件数"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "npm run build && node --test test/*.test.cjs",
+    "check": "tsc --noEmit",
+    "package": "npm run build && vsce package --no-dependencies --allow-missing-repository --skip-license -o CodeTree.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/vscode": "^1.96.0",
+    "@vscode/tree-sitter-wasm": "^0.3.1",
+    "@vscode/vsce": "^4.1.1",
+    "@xyflow/react": "^13.1.0",
+    "elkjs": "^0.12.2",
+    "esbuild": "^0.28.2",
+    "html-to-image": "^2.3.86",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3"
+  }
+}
