@@ -37,15 +37,47 @@
 
 默认为每个工作区文件夹扫描最多 3000 个文件，跳过超过 2 MiB 的文件、常见构建目录和部分 Qt 生成文件。可在设置中修改 codetree.maxFiles 和 codetree.exclude。图形默认先绘制 180 项，可加载更多。图片只导出已绘制的画布，SVG 包含 foreignObject，推荐用浏览器查看。
 
+## 系统要求与兼容性
+
+- **VS Code 版本**：`>= 1.96.0`（支持 **Windows x64/ARM64**、**macOS Intel & Apple Silicon**、**Linux x64/ARM64**）
+- **远程开发**：支持 **WSL** 与 **Remote - SSH**（扩展使用纯 WebAssembly 解析器 `tree-sitter.wasm`，无原生 C++ 编译依赖）
+- **工作区信任**：支持 **受限模式 / 未受信任工作区（Untrusted Workspaces）**，分析过程中不会编译、执行或调用目标项目的任何脚本
+- **虚拟工作区**：暂不支持 `Virtual Workspaces`（如 `vscode.dev` 浏览器版无本地文件系统场景）
+- **零编译环境依赖**：不需要安装 `clang`、`gcc`、`cmake` 或生成 `compile_commands.json` 即可直接出图
+- **导出说明**：PNG / SVG 导出当前已绘制的画布；SVG 内含 `<foreignObject>`，推荐使用现代浏览器（Chrome / Edge / Safari / Firefox）查看
+- **性能建议**：默认每个工作区文件夹最多扫描 `3000` 个文件、跳过超过 `2 MiB` 的单个文件；星空图建议在数十个核心节点范围内查看，超大型工程推荐使用有向图、文件树或“以此为根”局部聚焦
+
+## 隐私与安全说明
+
+- **100% 本地运行，零数据上传**：所有语法解析、依赖建图、布局计算与笔记保存均在本机完成，**不包含任何遥测（Telemetry）、埋点、AI 调用或联网请求**。
+- **不执行目标代码**：仅通过 VS Code 官方 `workspace.fs` 接口读取已保存的源码文本，不调用 `child_process` / Shell 命令，不编译、不运行目标程序。
+- **严格的 Webview 安全策略**：图表视图启用 `Content-Security-Policy`（`default-src 'none'`、随机 `nonce` 脚本校验），禁用任意外部资源加载；仅允许跳转至当前工作区内已扫描的源码文件。
+- **数据存储位置**：阅读状态（未读/阅读中/已读/有疑问/重点/已更新）、单行笔记与自定义文件说明均仅保存在当前工作区的 VS Code 本地存储（`workspaceState`）中。
+
+## 开源协议与第三方许可
+
+- **CodeTree 本体**：采用 **Apache License 2.0** 协议开源（见 [LICENSE](LICENSE)），详情与归属说明见 [NOTICE](NOTICE)。
+- **内置第三方组件**：
+  - `elkjs`（`dist/layout.js`，原样未修改）：遵循 **Eclipse Public License v2.0 (EPL-2.0)**，源码获取地址：https://github.com/kieler/elkjs
+  - `tree-sitter-cpp`（https://github.com/tree-sitter/tree-sitter-cpp）、`@vscode/tree-sitter-wasm`、`react`、`react-dom`、`@xyflow/react`、`html-to-image`：均遵循 **MIT** 等宽松协议。
+  - 所有依赖的完整许可证文本均随包附带在 [THIRD_PARTY.txt](THIRD_PARTY.txt) 中。
+
+## 免责声明（Disclaimer）
+
+- 本扩展按 **“现状”（AS IS）** 提供，不附带任何明示或暗示的担保（包括适销性、特定用途适用性及不侵权担保），详见 Apache-2.0 协议第 7、8 条。
+- 静态分析基于 Tree-sitter 语法树与启发式规则实现，**不能替代编译器诊断、类型检查或安全审计**；对于宏展开、条件编译、模板元编程、重载、多态与函数指针等复杂 C/C++ 特性，可能存在漏报或误报。文件名旁的括号说明仅由头部注释与常见命名规则自动归纳，不代表对业务逻辑的权威解释。
+- 作者及贡献者不对因依赖本工具输出结果、阅读顺序或导出图表而产生的任何直接或间接损失承担责任。
+- 本项目为独立开源工具，与 Microsoft、Visual Studio Code 官方及其他同名项目无从属或背书关系。
+
 ## 本地开发
 
-使用 Node.js 和 npm，在本目录运行以下命令。
+使用 Node.js（推荐 `>= 20`）和 npm，在本目录运行以下命令（Windows PowerShell 使用 `npm.cmd`，macOS / Linux 使用 `npm`）：
 
-```powershell
-npm.cmd ci --ignore-scripts
-npm.cmd run check
-npm.cmd test
-npm.cmd run package
+```bash
+npm ci --ignore-scripts
+npm run check
+npm test
+npm run package
 ```
 
-F5 用 demo 启动扩展开发宿主。test/vscode.cjs 是 VS Code 扩展宿主集成测试入口，需要用独立的配置目录和 demo 作为工作区。node test/inspect.cjs 运行示例分析，也可指定 C/C++ 源码目录参数。第三方许可见 THIRD_PARTY.txt。
+F5 用 demo 启动扩展开发宿主。`test/vscode.cjs` 是 VS Code 扩展宿主集成测试入口，需要用独立的配置目录和 demo 作为工作区。`node test/inspect.cjs` 运行示例分析，也可指定 C/C++ 源码目录参数。第三方许可见 [THIRD_PARTY.txt](THIRD_PARTY.txt) 与 [NOTICE](NOTICE)。

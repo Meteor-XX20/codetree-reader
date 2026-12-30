@@ -124,10 +124,11 @@ export function activate(ctx: v.ExtensionContext) {
           );
         for (const uri of found.slice(0, max)) {
           if (/\/(moc_|ui_|qrc_)[^/]+\.(cpp|h)$/i.test(uri.path)) continue;
-          const id =
+          const id = (
             (roots.length > 1
               ? folder.index + 1 + "-" + folder.name + "/"
-              : "") + v.workspace.asRelativePath(uri, false);
+              : "") + v.workspace.asRelativePath(uri, false)
+          ).replace(/\\/g, "/");
           if (
             all ||
             files.get(id)?.toString() !== uri.toString() ||

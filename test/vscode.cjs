@@ -13,7 +13,7 @@ exports.run = async function () {
   try {
     log("begin");
     api = await v.extensions
-      .getExtension("local-xiexi.codetree-reader")
+      .getExtension("meteor-xx20.codetree-reader")
       .activate();
     await v.commands.executeCommand("codetree.open");
     const wait = async (fn) => {

@@ -2,7 +2,7 @@
   "name": "codetree-reader",
   "displayName": "CodeTree · 代码阅读树",
   "description": "单击节点直达 C/C++ 源码，按文件和函数探索调用关系、阅读进度与笔记。",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "publisher": "meteor-xx20",
   "license": "Apache-2.0",
   "icon": "icon.png",

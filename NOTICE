@@ -1,0 +1,33 @@
+CodeTree · 代码阅读树 (codetree-reader)
+Copyright 2026 Meteor (https://github.com/Meteor-XX20/codetree-reader)
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+The Apache-2.0 license applies to CodeTree itself and does not override
+the licenses of the third-party components bundled in distributions.
+
+========================================================================
+Third-Party Notices
+========================================================================
+
+1. elkjs (Eclipse Public License - v 2.0, EPL-2.0)
+   - Bundled unmodified as dist/layout.js (from elkjs/lib/elk-worker.min.js)
+   - Source code: https://github.com/kieler/elkjs
+   - License: Eclipse Public License - v 2.0 (full text in THIRD_PARTY.txt)
+   - This component remains licensed under EPL-2.0. Recipients may obtain
+     the corresponding source code from the repository above.
+
+2. Tree-sitter C++ Grammar (MIT License)
+   - Copyright (c) 2014 Max Brunsfeld
+   - Source code: https://github.com/tree-sitter/tree-sitter-cpp
+
+3. @vscode/tree-sitter-wasm (MIT License)
+   - Copyright (c) Microsoft Corporation
+
+4. React, React DOM, React Compiler Runtime (MIT License)
+   - Copyright (c) Meta Platforms, Inc. and affiliates
+
+5. @xyflow/react & @xyflow/system (MIT License)
+
+6. html-to-image (MIT License)
+
+Full license texts for all bundled dependencies are included in THIRD_PARTY.txt.
