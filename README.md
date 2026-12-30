@@ -6,6 +6,20 @@
 
 > 安全策略与漏洞报告见 [SECURITY.md](SECURITY.md)，版本变更见 [CHANGELOG.md](CHANGELOG.md)。
 
+## 界面预览
+
+### ✦ 星空图（入口金色 · 普通蓝色 · 共用紫色 · 高亮星轨）
+
+![CodeTree ✦ 星空图](https://raw.githubusercontent.com/Meteor-XX20/codetree-reader/main/docs/stars.png)
+
+### 有向图（文件级调用顺序与括号说明）
+
+![CodeTree 有向图](https://raw.githubusercontent.com/Meteor-XX20/codetree-reader/main/docs/directed.png)
+
+### 函数图（函数级调用关系与所在文件括号说明）
+
+![CodeTree 函数图](https://raw.githubusercontent.com/Meteor-XX20/codetree-reader/main/docs/functions.png)
+
 ## 安装与校验（认准官方标识）
 
 - **唯一标识**：`meteor-xx20.codetree-reader`（Publisher：`meteor-xx20`）。请认准此 Publisher ID，避免误装同名仿冒扩展。
