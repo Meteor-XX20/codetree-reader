@@ -66,16 +66,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${GITHUB_REF_NAME}"
-          cat > release-notes.md <<EOF
-          由 GitHub Actions 从当前提交自动构建，并附带 \`SHA256SUMS.txt\` 校验文件。
+          REPO="${GITHUB_REPOSITORY}"
+          cat > release-notes.md <<'EOF'
+          由 GitHub Actions 从当前提交自动构建，并附带 `SHA256SUMS.txt` 校验文件。
 
-          VS Code 插件市场唯一标识：\`meteor-xx20.codetree-reader\`
+          VS Code 插件市场唯一标识：`meteor-xx20.codetree-reader`
           EOF
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" CodeTree.vsix SHA256SUMS.txt --clobber
-            gh release edit "$TAG" --notes-file release-notes.md
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            gh release upload "$TAG" CodeTree.vsix SHA256SUMS.txt --repo "$REPO" --clobber
+            gh release edit "$TAG" --repo "$REPO" --notes-file release-notes.md
           else
             gh release create "$TAG" CodeTree.vsix SHA256SUMS.txt \
+              --repo "$REPO" \
               --title "CodeTree $TAG" \
               --notes-file release-notes.md
           fi
